@@ -1,0 +1,48 @@
+# ---------- Виртуальное окружение ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ---------- Тесты и покрытие ----------
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------- Jupyter ----------
+.ipynb_checkpoints/
+
+# ---------- Переменные окружения и секреты ----------
+.env
+.env.*
+*.key
+
+# ---------- Результаты работы скриптов ----------
+*.png
+*.jpg
+*.svg
+signature_distribution.png
+
+# ---------- IDE / редакторы ----------
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- ОС ----------
+.DS_Store
+Thumbs.db
+
+# ---------- Логи ----------
+*.log
