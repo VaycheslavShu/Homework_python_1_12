@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-12-15T22:41:25.983999",
+  "summary": {
+    "events_processed": 0,
+    "external_ips_checked": 0,
+    "suspicious_dns": 0,
+    "malicious_ips": 0,
+    "high_cvss_vulns": 0,
+    "actions_taken": 0,
+    "blocked_ips_total": 0
+  },
+  "threats": {
+    "suspicious_dns": [],
+    "malicious_ips": [],
+    "high_cvss_vulns": [],
+    "all_threats": []
+  },
+  "actions": [],
+  "blocked_ips": [],
+  "vt_results": {}
+}

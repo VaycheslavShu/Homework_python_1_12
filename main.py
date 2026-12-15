@@ -1,4 +1,3 @@
-
 import ipaddress
 import json
 from datetime import datetime
@@ -53,9 +52,15 @@ def main():
 
     # ---------- 3) РЕАГИРОВАНИЕ ----------
     print("\n[3] Responding ...")
-    actions = ThreatResponder(notify_channel="console").respond(
-        analysis["all_threats"]
+    responder = ThreatResponder(
+        notify_channel="console",
+        chain="INPUT",
+        blocked_file="blocked_ips.json",
+        # dry_run берётся из env DRY_RUN (по умолчанию True)
     )
+    actions = responder.respond(analysis["all_threats"])
+    print(f"    Actions taken   : {len(actions)}")
+    print(f"    Blocked IPs now : {len(responder.blocked_ips)}")
 
     # ---------- 4) ОТЧЁТ + ГРАФИК ----------
     print("\n[4] Building report & chart ...")
@@ -68,9 +73,11 @@ def main():
             "malicious_ips": len(analysis["malicious_ips"]),
             "high_cvss_vulns": len(analysis["high_cvss_vulns"]),
             "actions_taken": len(actions),
+            "blocked_ips_total": len(responder.blocked_ips),
         },
         "threats": analysis,
         "actions": actions,
+        "blocked_ips": responder.blocked_ips,
         "vt_results": vt_results,
     }
 
@@ -79,7 +86,12 @@ def main():
     rb.save_csv(analysis["all_threats"])
     rb.build_chart(analysis, actions)
 
+    # ---------- 5) УВЕДОМЛЕНИЕ ПО ПОЧТЕ ----------
+    print("\n[5] Sending summary email ...")
+    responder.send_summary_email()
+
     print("\n=== Done ===")
+
 
 
 if __name__ == "__main__":
