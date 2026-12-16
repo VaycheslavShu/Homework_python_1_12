@@ -18,12 +18,12 @@ def is_external(ip: str) -> bool:
 
 
 def main():
-    print("=== Automated Threat Monitoring & Response ===\n")
+    print("=Прога по мониторингу угроз и реагирование на них=\n")
 
     # ---------- 1) СБОР ДАННЫХ ----------
-    print("[1] Collecting data ...")
+    print("[1] Сбор данных...")
     events = SuricataLogCollector(SURICATA_LOG).collect()
-    print(f"    Loaded {len(events)} events from {SURICATA_LOG}")
+    print(f"Загрузка {len(events)} событий из файла {SURICATA_LOG}")
 
     external_ips = set()
     for e in events:
@@ -32,26 +32,30 @@ def main():
             if ip and is_external(ip):
                 external_ips.add(ip)
 
-    vt = VirusTotalCollector()  # ключ: env VT_API_KEY (иначе mock)
+    vt = VirusTotalCollector()
     vt_results = {ip: vt.check_ip(ip) for ip in external_ips}
-    print(f"    Checked {len(vt_results)} external IPs via VirusTotal API")
+    print(f"Проверка {len(vt_results)} IP-адреса через VirusTotal API")
 
     vulns = []
     if Path(VULNS_FILE).exists():
         vulns = json.loads(Path(VULNS_FILE).read_text(encoding="utf-8"))
         for v in vulns:
             v["type"] = "vulnerability"
-    print(f"    Loaded {len(vulns)} vulnerabilities (Vulners-like feed)")
+    print(f"Загрузка {len(vulns)} уязвимостей (Vulners-like feed)")
 
     # ---------- 2) АНАЛИЗ ----------
-    print("\n[2] Analyzing ...")
+    print("\n[2] Начало анализа...")
     analysis = ThreatAnalyzer(events, vt_results, vulns).run()
-    print(f"    Suspicious DNS  : {len(analysis['suspicious_dns'])}")
-    print(f"    Malicious IPs   : {len(analysis['malicious_ips'])}")
-    print(f"    High-CVSS vulns : {len(analysis['high_cvss_vulns'])}")
+    print(f"Подозрительный DNS: {len(analysis['suspicious_dns'])}")
+    print(f"Вредоносныq IP-адрес: {len(analysis['malicious_ips'])}")
+    print(
+        f"""Уязвимости с высоким уровнем опасности: {
+            len(analysis['high_cvss_vulns'])
+        }"""
+    )
 
     # ---------- 3) РЕАГИРОВАНИЕ ----------
-    print("\n[3] Responding ...")
+    print("\n[3] Реагирование...")
     responder = ThreatResponder(
         notify_channel="console",
         chain="INPUT",
@@ -59,11 +63,11 @@ def main():
         # dry_run берётся из env DRY_RUN (по умолчанию True)
     )
     actions = responder.respond(analysis["all_threats"])
-    print(f"    Actions taken   : {len(actions)}")
-    print(f"    Blocked IPs now : {len(responder.blocked_ips)}")
+    print(f"Принятые меры: {len(actions)}")
+    print(f"Заблокированы IP-адреса: {len(responder.blocked_ips)}")
 
     # ---------- 4) ОТЧЁТ + ГРАФИК ----------
-    print("\n[4] Building report & chart ...")
+    print("\n[4] Формирование отчета и графика...")
     report = {
         "generated_at": datetime.now().isoformat(),
         "summary": {
@@ -87,10 +91,10 @@ def main():
     rb.build_chart(analysis, actions)
 
     # ---------- 5) УВЕДОМЛЕНИЕ ПО ПОЧТЕ ----------
-    print("\n[5] Sending summary email ...")
+    print("\n[5] Отправка письма на почту..")
     responder.send_summary_email()
 
-    print("\n=== Done ===")
+    print("\n===Конец!===")
 
 
 

@@ -1,9 +1,8 @@
 
 import json
 import os
-from pathlib import Path
-
 import requests
+from pathlib import Path
 
 from constant import BASE_URL
 

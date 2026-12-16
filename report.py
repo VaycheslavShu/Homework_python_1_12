@@ -20,15 +20,15 @@ class ReportBuilder:
             json.dumps(data, indent=2, ensure_ascii=False, default=str),
             encoding="utf-8",
         )
-        print(f"Report saved -> {self.report_path}")
+        print(f"Отчет сохранен-> {self.report_path}")
 
     def save_csv(self, threats: list[dict]):
         if not threats:
-            print("No threats — CSV not created.")
+            print("Угроз нет — CSV-файл не создан.")
             return
         df = pd.DataFrame(threats)
         df.to_csv(self.csv_path, index=False, encoding="utf-8")
-        print(f"CSV saved -> {self.csv_path}")
+        print(f"CSV файл сохранен-> {self.csv_path}")
 
     def build_chart(self, analysis: dict, actions: list[dict]):
         dns = analysis["suspicious_dns"]
@@ -45,10 +45,10 @@ class ReportBuilder:
             ips = [ip for ip, _ in top][::-1]
             counts = [c for _, c in top][::-1]
             axes[0].barh(ips, counts, color="tomato")
-            axes[0].set_title("Top-5 source IPs by suspicious DNS queries")
-            axes[0].set_xlabel("Query count")
+            axes[0].set_title("Топ-5 IP по числу подозрительных DNS-запросов")
+            axes[0].set_xlabel("Количество запросов")
         else:
-            axes[0].text(0.5, 0.5, "No DNS anomalies", ha="center", va="center")
+            axes[0].text(0.5, 0.5, "Нет DNS аномалий", ha="center", va="center")
             axes[0].axis("off")
 
         # --- График 2: распределение CVSS
@@ -56,15 +56,15 @@ class ReportBuilder:
             bins = min(max(len(cvss_values), 3), 10)
             axes[1].hist(cvss_values, bins=bins, color="steelblue",
                          edgecolor="black")
-            axes[1].set_title("CVSS score distribution (high severity)")
+            axes[1].set_title("CVSS распредление по степени угрозы (high severity)")
             axes[1].set_xlabel("CVSS")
-            axes[1].set_ylabel("Count")
+            axes[1].set_ylabel("Количество")
         else:
-            axes[1].text(0.5, 0.5, "No high-CVSS vulnerabilities",
+            axes[1].text(0.5, 0.5, "Нет высоких-CVSS",
                          ha="center", va="center")
             axes[1].axis("off")
 
         plt.tight_layout()
         plt.savefig(self.graph_path, dpi=120)
         plt.close()
-        print(f"Chart saved -> {self.graph_path}")
+        print(f"График сохранен-> {self.graph_path}")
