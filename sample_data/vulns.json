@@ -1,0 +1,8 @@
+[
+  {"cve": "CVE-2023-1234", "cvss": 9.8, "host": "web-01", "description": "RCE in Example Web Framework"},
+  {"cve": "CVE-2023-2345", "cvss": 7.5, "host": "web-01", "description": "SQL injection in admin panel"},
+  {"cve": "CVE-2023-3456", "cvss": 5.3, "host": "db-01",  "description": "Information disclosure"},
+  {"cve": "CVE-2023-4567", "cvss": 8.1, "host": "app-02", "description": "Authentication bypass"},
+  {"cve": "CVE-2023-5678", "cvss": 4.0, "host": "app-02", "description": "Low-severity DoS"},
+  {"cve": "CVE-2024-0001", "cvss": 7.8, "host": "web-01", "description": "Privilege escalation"}
+]

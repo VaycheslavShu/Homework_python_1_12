@@ -1,0 +1,3 @@
+type,src_ip,domain,count,severity
+suspicious_dns,192.168.1.100,suspicious-c2.example.com,15,medium
+suspicious_dns,192.168.1.105,telemetry.evil-cdn.example,7,medium

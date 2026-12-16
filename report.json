@@ -1,21 +1,70 @@
 {
-  "generated_at": "2026-12-16T13:45:21.007256",
+  "generated_at": "2026-12-16T21:00:14.147934",
   "summary": {
-    "events_processed": 0,
-    "external_ips_checked": 0,
-    "suspicious_dns": 0,
+    "events_processed": 26,
+    "external_ips_checked": 1,
+    "suspicious_dns": 2,
     "malicious_ips": 0,
     "high_cvss_vulns": 0,
-    "actions_taken": 0,
+    "actions_taken": 2,
     "blocked_ips_total": 0
   },
   "threats": {
-    "suspicious_dns": [],
+    "suspicious_dns": [
+      {
+        "type": "suspicious_dns",
+        "src_ip": "192.168.1.100",
+        "domain": "suspicious-c2.example.com",
+        "count": 15,
+        "severity": "medium"
+      },
+      {
+        "type": "suspicious_dns",
+        "src_ip": "192.168.1.105",
+        "domain": "telemetry.evil-cdn.example",
+        "count": 7,
+        "severity": "medium"
+      }
+    ],
     "malicious_ips": [],
     "high_cvss_vulns": [],
-    "all_threats": []
+    "all_threats": [
+      {
+        "type": "suspicious_dns",
+        "src_ip": "192.168.1.100",
+        "domain": "suspicious-c2.example.com",
+        "count": 15,
+        "severity": "medium"
+      },
+      {
+        "type": "suspicious_dns",
+        "src_ip": "192.168.1.105",
+        "domain": "telemetry.evil-cdn.example",
+        "count": 7,
+        "severity": "medium"
+      }
+    ]
   },
-  "actions": [],
+  "actions": [
+    {
+      "action": "notify",
+      "message": "[ALERT] DNS anomaly: 192.168.1.100 -> suspicious-c2.example.com (15 queries, severity=medium)",
+      "timestamp": "2026-12-16T21:00:14.147859"
+    },
+    {
+      "action": "notify",
+      "message": "[ALERT] DNS anomaly: 192.168.1.105 -> telemetry.evil-cdn.example (7 queries, severity=medium)",
+      "timestamp": "2026-12-16T21:00:14.147899"
+    }
+  ],
   "blocked_ips": [],
-  "vt_results": {}
+  "vt_results": {
+    "8.8.8.8": {
+      "ip": "8.8.8.8",
+      "malicious": 0,
+      "suspicious": 0,
+      "harmless": 72,
+      "score": 0
+    }
+  }
 }
