@@ -3,7 +3,6 @@ from collections import Counter
 from constant import HIGH_CVSS_THRESHOLD, DNS_QUERY_THRESHOLD
 
 
-
 class ThreatAnalyzer:
     def __init__(self, events: list[dict], vt_results: dict, vulns: list[dict]):
         self.events = events
@@ -45,7 +44,9 @@ class ThreatAnalyzer:
         return out
 
     def find_high_cvss_vulns(self) -> list[dict]:
-        return [v for v in self.vulns if v.get("cvss", 0) >= HIGH_CVSS_THRESHOLD]
+        return [
+            v for v in self.vulns if v.get("cvss", 0) >= HIGH_CVSS_THRESHOLD
+        ]
 
     def run(self) -> dict:
         dns = self.find_suspicious_dns()

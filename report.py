@@ -7,7 +7,6 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-
 class ReportBuilder:
     def __init__(self, report_path="report.json", csv_path="threats.csv",
                  graph_path="chart.png"):
@@ -48,7 +47,9 @@ class ReportBuilder:
             axes[0].set_title("Топ-5 IP по числу подозрительных DNS-запросов")
             axes[0].set_xlabel("Количество запросов")
         else:
-            axes[0].text(0.5, 0.5, "Нет DNS аномалий", ha="center", va="center")
+            axes[0].text(
+                0.5, 0.5, "Нет DNS аномалий", ha="center", va="center"
+            )
             axes[0].axis("off")
 
         # --- График 2: распределение CVSS
@@ -56,7 +57,9 @@ class ReportBuilder:
             bins = min(max(len(cvss_values), 3), 10)
             axes[1].hist(cvss_values, bins=bins, color="steelblue",
                          edgecolor="black")
-            axes[1].set_title("CVSS распредление по степени угрозы (high severity)")
+            axes[1].set_title(
+                "CVSS распредление по степени угрозы (high severity)"
+            )
             axes[1].set_xlabel("CVSS")
             axes[1].set_ylabel("Количество")
         else:

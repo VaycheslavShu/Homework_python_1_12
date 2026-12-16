@@ -1,4 +1,3 @@
-
 import json
 import os
 import requests
@@ -31,7 +30,6 @@ class SuricataLogCollector:
 
 class VirusTotalCollector:
     """Проверка IP через VirusTotal API (v3). Без ключа — mock-режим."""
- 
 
     def __init__(self, api_key: str | None = None):
         self.api_key = api_key or os.getenv("VT_API_KEY")
